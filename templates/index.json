@@ -24,9 +24,9 @@
         "left_slide_1_3XrgNc": {
           "type": "left_slide_1",
           "settings": {
-            "product": "niksicko-pivo-bier",
+            "product": "premium-ajvar-moc-planine-580g",
             "label": "",
-            "custom_title": "",
+            "custom_title": "Premium Ajvar – Moć Planine",
             "custom_url": ""
           }
         },
@@ -42,9 +42,9 @@
         "left_slide_1_iqjjYR": {
           "type": "left_slide_1",
           "settings": {
-            "product": "lovacka-pileca-pasteta-100-g",
+            "product": "argeta-huhn-pasteta-95g",
             "label": "",
-            "custom_title": "",
+            "custom_title": "Argeta Hühnerpastete",
             "custom_url": ""
           }
         },
@@ -60,9 +60,9 @@
         "left_slide_1_AHCPth": {
           "type": "left_slide_1",
           "settings": {
-            "product": "pecena-mesnata-slanina",
+            "product": "dimljena-slanina-geraucherter-belje",
             "label": "",
-            "custom_title": "",
+            "custom_title": "Dimljena Slanina – Belje",
             "custom_url": ""
           }
         },
@@ -88,27 +88,27 @@
         "left_slide_2_gEYD8k": {
           "type": "left_slide_2",
           "settings": {
-            "product": "ausstecher-hajduk-split-keks-fondantform-mit-vereinslogo-kopie",
+            "product": "goldener-premium-quittenbrand-mit-23-karat-blattgold-0-7l-alk-40-vol",
             "label": "",
-            "custom_title": "Ausstecher Dinamo Zagreb",
+            "custom_title": "Goldener Premium-Quittenbrand",
             "custom_url": ""
           }
         },
         "left_slide_2_8hDGHe": {
           "type": "left_slide_2",
           "settings": {
-            "product": "moc-planine-aprikosenmarmelade-420-g-kopie",
+            "product": "jaffa-cakes-jaffa-kekse-150g",
             "label": "",
-            "custom_title": "Pflaumekonfitüre Extra",
+            "custom_title": "Jaffa Cakes",
             "custom_url": ""
           }
         },
         "left_slide_2_LKrRDm": {
           "type": "left_slide_2",
           "settings": {
-            "product": "kandit-jelly-zele-naresci-fruchtgummi-scheiben-orange-zitrone",
+            "product": "stark-coko-smoki-knuspriger-erdnuss-schoko-flips-80g",
             "label": "",
-            "custom_title": "Kandit Jelly Žele Narešci",
+            "custom_title": "Štark Čoko Smoki",
             "custom_url": ""
           }
         },
@@ -124,9 +124,9 @@
         "left_slide_2_rdzGwj": {
           "type": "left_slide_2",
           "settings": {
-            "product": "che-pasta-carbonara-instant-nudelgericht-im-becher-5-minuten-kopie",
+            "product": "schoko-bananen-bananice-125-g",
             "label": "",
-            "custom_title": "Che! Pasta Chicken-Cheese",
+            "custom_title": "Schoko-Bananen (Bananice)",
             "custom_url": ""
           }
         },
@@ -142,9 +142,9 @@
         "right_slide_1_WCznte": {
           "type": "right_slide_1",
           "settings": {
-            "product": "maismehl-palenta-kukuruzna-krupica-franck-450-g-kopie",
-            "label": "Neu",
-            "custom_title": "Nutri Pro Instant Palenta Natural",
+            "product": "premium-pflaumenbrand-stara-pesma-lux-12j-0-7l-alk-40-vol-kopie",
+            "label": "",
+            "custom_title": "Stara Pesma Šljivovica 7 LUX",
             "custom_url": ""
           }
         },
@@ -169,18 +169,18 @@
         "right_slide_1_8ygGEG": {
           "type": "right_slide_1",
           "settings": {
-            "product": "metalac-djuvecara-bakery-emaillierte-tiefe-kasserolle-mit-deckel",
-            "label": "Neu",
-            "custom_title": "Metalac Djuvecara Bakery ",
+            "product": "cocta-original-0275",
+            "label": "",
+            "custom_title": "Cockta Original",
             "custom_url": ""
           }
         },
         "right_slide_1_M7QnQN": {
           "type": "right_slide_1",
           "settings": {
-            "product": "skopsko-bier-pivo-dose-alk-4-9-vol-0-33-l",
+            "product": "prolom-voda-1-5-l",
             "label": "",
-            "custom_title": "Skopsko Bier (Pivo) Dose",
+            "custom_title": "Prolom Voda 1,5 l",
             "custom_url": ""
           }
         },
