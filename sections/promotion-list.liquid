@@ -7,7 +7,8 @@
             <a {% if block.settings.button_link %}href="{{ block.settings.button_link }}"{% endif %} class="promo-block promo-block--{{ block.settings.content_position | replace: '_', '-' }} {% if block.settings.show_overlay %}promo-block--overlay{% endif %} promo-block--{{ section.settings.section_size }}">
               {%- if block.settings.image -%}
                 {%- if block.settings.stretch_image -%}
-                  {%- capture bgset -%}{{ block.settings.image | img_url: '600x' }} [--phone] | {{ block.settings.image | img_url: '800x' }} 800w, {{ block.settings.image | img_url: '1000x' }} 1000w, {{ block.settings.image | img_url: '1200x' }} 1200w{%- endcapture -%}
+                  {%- if block.settings.image_mobile -%}{%- assign phone_src = block.settings.image_mobile | img_url: "800x" -%}{%- else -%}{%- assign phone_src = block.settings.image | img_url: "600x" -%}{%- endif -%}
+                  {%- capture bgset -%}{{ phone_src }} [--phone] | {{ block.settings.image | img_url: '800x' }} 800w, {{ block.settings.image | img_url: '1000x' }} 1000w, {{ block.settings.image | img_url: '1200x' }} 1200w{%- endcapture -%}
                 {%- else -%}
                   {%- capture bgset -%}{{ block.settings.image | img_url: 'x480' }} [--phone] | {{ block.settings.image | img_url: 'x800' }}{%- endcapture -%}
                 {%- endif -%}
@@ -46,6 +47,12 @@
                   #block-{{ block.id }} .promo-block--overlay::before {
                     {%- assign overlay_opacity = block.settings.overlay_opacity | divided_by: 100.0 -%}
                     background: linear-gradient(to top, rgba(0, 0, 0, 0) 15%, {{ '#000000' | color_modify: 'alpha', overlay_opacity }});
+                  }
+                {%- endif -%}
+                {%- if block.settings.image_mobile -%}
+                  @media screen and (max-width: 640px) {
+                    #block-{{ block.id }} .promo-block { padding-bottom: calc(66vw + 10px); }
+                    #block-{{ block.id }} .promo-block__image-wrapper--cover { background-size: 100% auto !important; background-position: center bottom !important; }
                   }
                 {%- endif -%}
               </style>
@@ -124,6 +131,12 @@
           "id": "image",
           "label": "Image",
           "info": "800 x 800px .png with transparency recommended"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image (mobile, optional)",
+          "info": "Only used on phones. 900 x 1240px .jpg, motif in the lower half."
         },
         {
           "type": "checkbox",

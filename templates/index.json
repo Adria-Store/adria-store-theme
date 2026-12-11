@@ -619,10 +619,43 @@
         "background": "#73293a",
         "text": "#ffffff"
       }
+    },
+    "ausstechformen_mix_promo": {
+      "type": "promotion-list",
+      "blocks": {
+        "mix_item": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ausstechformen-mix-banner.jpg",
+            "show_overlay": true,
+            "overlay_opacity": 0,
+            "stretch_image": true,
+            "background": "#cf9844",
+            "text_color": "#ffffff",
+            "title": "Ausstechformen-Mix: 5 Formen = 10 % Rabatt",
+            "content": "<p>Stell dir deine Lieblingsmotive zusammen –<br>Ćevapi, Fićo, Stari Most & mehr.</p><p><strong>Ab 5 Formen 10 %, ab 10 Formen 15 % Rabatt</strong><br>– automatisch im Warenkorb.</p><p><em>Mindestbestellwert 30 € – gerne mit anderen Produkten kombinieren.</em></p>",
+            "content_position": "top_left",
+            "button_background": "#ffffff",
+            "button_text_color": "#cf9844",
+            "button_text": "Jetzt Mix zusammenstellen",
+            "button_link": "shopify://collections/ausstechformen-mix",
+            "image_mobile": "shopify://shop_images/ausstechformen-mix-banner-mobil.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "mix_item"
+      ],
+      "settings": {
+        "expand_items": true,
+        "section_size": "medium",
+        "stack_mobile": false
+      }
     }
   },
   "order": [
     "hero_slider_wUwKkH",
+    "ausstechformen_mix_promo",
     "slideshow",
     "1652620699e1d55b5d",
     "165253251733c6586d",
