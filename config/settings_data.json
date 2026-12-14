@@ -260,6 +260,77 @@
           "show_section": true,
           "stack_mobile": false
         }
+      },
+      "geschenk-slidein": {
+        "type": "geschenk-slidein",
+        "blocks": {
+          "b1": {
+            "type": "paket",
+            "settings": {
+              "product": "sarma-paket-bozic-alles-fur-deine-sarma",
+              "handle": "sarma-paket-bozic-alles-fur-deine-sarma",
+              "badge": "Božić"
+            }
+          },
+          "b2": {
+            "type": "paket",
+            "settings": {
+              "product": "silvester-paket-docek",
+              "handle": "silvester-paket-docek",
+              "badge": "Silvester"
+            }
+          },
+          "b3": {
+            "type": "paket",
+            "settings": {
+              "product": "susses-geschenk-paket-slatko",
+              "handle": "susses-geschenk-paket-slatko",
+              "badge": "Zum Verschenken"
+            }
+          },
+          "b4": {
+            "type": "paket",
+            "settings": {
+              "product": "besuch-paket-kafa-za-goste",
+              "handle": "besuch-paket-kafa-za-goste",
+              "badge": "Für Gäste"
+            }
+          },
+          "b5": {
+            "type": "paket",
+            "settings": {
+              "product": "probierpaket-ukus-balkana",
+              "handle": "probierpaket-ukus-balkana",
+              "badge": "Zum Probieren"
+            }
+          },
+          "b6": {
+            "type": "paket",
+            "settings": {
+              "product": "balkan-fruhstuck-dorucak-kao-kod-kuce",
+              "handle": "balkan-fruhstuck-dorucak-kao-kod-kuce",
+              "badge": "Frühstück"
+            }
+          },
+          "b7": {
+            "type": "paket",
+            "settings": {
+              "product": "slava-backpaket-modlice-und-lane-kekse",
+              "handle": "slava-backpaket-modlice-und-lane-kekse",
+              "badge": "Slava"
+            }
+          }
+        },
+        "block_order": [
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [],
