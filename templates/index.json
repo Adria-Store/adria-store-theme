@@ -150,7 +150,7 @@
         "right_slide_1_7j3T6c": {
           "type": "right_slide_1",
           "settings": {
-            "product": "duel-soft-lotus-1-9l",
+            "product": "duel-soft-lotus-1-6l",
             "label": "",
             "custom_title": "Duel Soft Lotus",
             "custom_url": ""
@@ -627,6 +627,7 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/ausstechformen-mix-banner.jpg",
+            "image_mobile": "shopify://shop_images/ausstechformen-mix-banner-mobil.jpg",
             "show_overlay": true,
             "overlay_opacity": 0,
             "stretch_image": true,
@@ -638,8 +639,7 @@
             "button_background": "#ffffff",
             "button_text_color": "#cf9844",
             "button_text": "Jetzt Mix zusammenstellen",
-            "button_link": "shopify://collections/ausstechformen-mix",
-            "image_mobile": "shopify://shop_images/ausstechformen-mix-banner-mobil.jpg"
+            "button_link": "shopify://collections/ausstechformen-mix"
           }
         }
       },
