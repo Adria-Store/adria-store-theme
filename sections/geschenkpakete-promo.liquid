@@ -1,0 +1,77 @@
+<section id="pakete" class="ap-pakete" aria-labelledby="ap-pakete-title-{{ section.id }}">
+  <div class="ap-pakete__inner">
+    <div class="ap-pakete__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="ap-pakete__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 id="ap-pakete-title-{{ section.id }}" class="ap-pakete__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="ap-pakete__text">{{ section.settings.text }}</div>{%- endif -%}
+      <ul class="ap-pakete__usp">
+        <li>Fertig zusammengestellt</li><li>Schön verpackt</li><li>Versand oder Abholung in Altona</li>
+      </ul>
+    </div>
+    <div class="ap-pakete__track" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}{%- assign p_alt = p.title | escape -%}
+        {%- if p != blank -%}
+        <a class="ap-card" role="listitem" href="{{ p.url }}" {{ block.shopify_attributes }}>
+          <div class="ap-card__media">
+            {%- if block.settings.badge != blank -%}<span class="ap-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
+            {%- if p.featured_media -%}
+              {{ p.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(max-width: 740px) 70vw, 280px', alt: p_alt, class: 'ap-card__img' }}
+            {%- endif -%}
+          </div>
+          <div class="ap-card__body">
+            <h3 class="ap-card__name">{{ p.title }}</h3>
+            <p class="ap-card__price">{{ p.price | money }}</p>
+            <span class="ap-card__cta">Paket ansehen <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ap-pakete{--ap-dark:#3a2a2f;--ap-orange:#ff6128;--ap-cream:#f7f4f2;position:relative;background:var(--ap-dark);color:#fff;overflow:hidden;margin:40px 0}
+  .ap-pakete:before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ff6128' stroke-width='2'%3E%3Cpath d='M24 4l20 20-20 20L4 24z'/%3E%3Cpath d='M24 14l10 10-10 10-10-10z'/%3E%3C/g%3E%3C/svg%3E");background-size:48px 48px}
+  .ap-pakete:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--ap-orange) 0 24px,transparent 24px 36px)}
+  .ap-pakete__inner{position:relative;max-width:1480px;margin:0 auto;padding:56px 40px;display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:40px;align-items:center}
+  .ap-pakete__eyebrow{display:inline-block;background:var(--ap-orange);color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:3px;margin:0 0 16px}
+  .ap-pakete__title{color:#fff;font-size:34px;line-height:1.15;margin:0 0 14px}
+  .ap-pakete__text{color:rgba(255,255,255,.85);font-size:16px;line-height:1.6}
+  .ap-pakete__text p{margin:0 0 10px}
+  .ap-pakete__usp{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px;color:rgba(255,255,255,.9)}
+  .ap-pakete__usp li:before{content:"✓";color:var(--ap-orange);font-weight:700;margin-right:8px}
+  .ap-pakete__track{display:grid;grid-auto-flow:column;grid-auto-columns:240px;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:thin;scrollbar-color:var(--ap-orange) transparent}
+  .ap-card{scroll-snap-align:start;background:var(--ap-cream);color:var(--ap-dark);border-radius:8px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+  .ap-card:hover,.ap-card:focus-visible{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .ap-card:focus-visible{outline:3px solid var(--ap-orange);outline-offset:2px}
+  .ap-card__media{position:relative;aspect-ratio:1/1;background:#fff}
+  .ap-card__img{width:100%;height:100%;object-fit:cover;display:block}
+  .ap-card__badge{position:absolute;top:10px;left:10px;z-index:1;background:var(--ap-dark);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:3px}
+  .ap-card__body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .ap-card__name{font-size:15px;line-height:1.3;margin:0;color:var(--ap-dark)}
+  .ap-card__price{margin:0;font-weight:700;color:var(--ap-orange);font-size:17px}
+  .ap-card__cta{margin-top:auto;font-size:14px;font-weight:700;color:var(--ap-dark);border-bottom:2px solid var(--ap-orange);align-self:flex-start}
+  @media (max-width:999px){.ap-pakete__inner{grid-template-columns:1fr;padding:40px 20px;gap:24px}.ap-pakete__title{font-size:27px}.ap-pakete__track{grid-auto-columns:70%}}
+  @media (prefers-reduced-motion:reduce){.ap-card{transition:none}.ap-card:hover{transform:none}}
+</style>
+
+{% schema %}
+{
+  "name": "Geschenkpakete",
+  "settings": [
+    {"type":"text","id":"eyebrow","label":"Kleiner Hinweis","default":"Neu im Shop"},
+    {"type":"text","id":"title","label":"Überschrift","default":"Fertig gepackt: unsere Balkan-Pakete"},
+    {"type":"richtext","id":"text","label":"Text"}
+  ],
+  "blocks": [
+    {"type":"paket","name":"Paket","settings":[
+      {"type":"product","id":"product","label":"Produkt"},
+      {"type":"text","id":"badge","label":"Etikett"}
+    ]}
+  ],
+  "presets": [{"name":"Geschenkpakete"}]
+}
+{% endschema %}

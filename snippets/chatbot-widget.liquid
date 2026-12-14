@@ -309,15 +309,15 @@
 
   // Welcome messages per language (auto-detected from browser)
   const WELCOME = {
-    DE: 'Hallo! Wie kann ich Ihnen helfen? Sie können mich zu Versand, Zahlung, Produkten oder Ihrer Bestellung fragen.',
+    DE: 'Hallo! Wie kann ich dir helfen? Du kannst mich zu Versand, Zahlung, Produkten oder deiner Bestellung fragen.',
     SR: 'Zdravo! Kako Vam mogu pomoći? Možete me pitati o dostavi, plaćanju, proizvodima ili Vašoj narudžbi.',
     EN: 'Hello! How can I help you? You can ask me about shipping, payment, products, or your order.',
     FR: 'Bonjour ! Comment puis-je vous aider ? Vous pouvez me poser des questions sur la livraison, les paiements, les produits ou votre commande.'
   };
   const PLACEHOLDER = { DE: 'Nachricht...', SR: 'Poruka...', EN: 'Message...', FR: 'Message...' };
   const ERRORS = {
-    network: { DE: 'Verbindungsfehler. Bitte versuchen Sie es erneut.', SR: 'Greška u vezi. Molimo pokušajte ponovo.', EN: 'Connection error. Please try again.', FR: 'Erreur de connexion. Veuillez réessayer.' },
-    general: { DE: 'Etwas ist schief gelaufen. Bitte schreiben Sie uns an info@adria-store.de', SR: 'Nešto je pošlo naopako. Molimo kontaktirajte info@adria-store.de', EN: 'Something went wrong. Please contact info@adria-store.de', FR: "Une erreur s'est produite. Veuillez contacter info@adria-store.de" }
+    network: { DE: 'Verbindungsfehler. Bitte versuch es erneut.', SR: 'Greška u vezi. Molimo pokušajte ponovo.', EN: 'Connection error. Please try again.', FR: 'Erreur de connexion. Veuillez réessayer.' },
+    general: { DE: 'Etwas ist schief gelaufen. Bitte schreib uns an info@adria-store.de', SR: 'Nešto je pošlo naopako. Molimo kontaktirajte info@adria-store.de', EN: 'Something went wrong. Please contact info@adria-store.de', FR: "Une erreur s'est produite. Veuillez contacter info@adria-store.de" }
   };
 
   // ============ STATE ============
@@ -515,7 +515,7 @@
     const text = input.value.trim();
     if (!text) return;
     if (!firstMessageSent && !turnstileToken) {
-      addMessage('error', 'Bitte bestätigen Sie die Sicherheitsprüfung.');
+      addMessage('error', 'Bitte bestätige die Sicherheitsprüfung.');
       return;
     }
 

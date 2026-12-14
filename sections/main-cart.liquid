@@ -43,6 +43,7 @@
             <p class="page__description">{{ 'cart.general.free_shipping_remaining_html' | t: remaining_amount: remaining_amount }}</p>
           {%- endif -%}
         {%- endif -%}
+        <p class="page__description">{{ 'cart.general.pickup_note' | t }}</p>
       </header>
     </div>
 
@@ -52,7 +53,7 @@
         {%- if cart.total_weight > 31500 -%}
           <div class='card'>
             <div class='gift-wrap' style='border: 1px solid #ee0000'>
-              <h1><strong>Ihr Warenkorb hat das Höchstgewicht der Sendung überschritten, das Höchstgewicht der Sendung beträgt <span style='color: #ee0000'>31.5kg</span>, das aktuelle Gewicht Ihres Warenkorbs beträgt: {{cart.total_weight  | divided_by: 1000}} kg</strong></h1>
+              <h1><strong>Dein Warenkorb hat das Höchstgewicht der Sendung überschritten, das Höchstgewicht der Sendung beträgt <span style='color: #ee0000'>31.5kg</span>, das aktuelle Gewicht deines Warenkorbs beträgt: {{cart.total_weight  | divided_by: 1000}} kg</strong></h1>
             </div>
           </div>
         {%- endif -%}

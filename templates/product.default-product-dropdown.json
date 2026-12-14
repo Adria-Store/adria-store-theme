@@ -49,9 +49,9 @@
             "text_size": 14,
             "text_alignment": "left",
             "intro_text": "Bei Verfügbarkeit benachrichtigen",
-            "placeholder_text": "Geben Sie Ihre E-Mail-Adresse ein",
+            "placeholder_text": "Gib deine E-Mail-Adresse ein",
             "button_text": "Bitte benachrichtigen",
-            "success_text": "Danke fürs Abonnieren!  Wir benachrichtigen Sie, sobald das Produkt wieder auf Lager ist.",
+            "success_text": "Danke fürs Abonnieren!  Wir benachrichtigen dich, sobald das Produkt wieder auf Lager ist.",
             "error_text": "Bei der Registrierung für Benachrichtigungen ist ein Fehler aufgetreten.  Bitte versuche es erneut.",
             "input_border_color": "#e7e2de",
             "input_padding": 14,
@@ -112,7 +112,7 @@
     "product-recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Das könnte Sie auch interessieren",
+        "heading": "Das könnte dir auch schmecken",
         "show_quick_buy": false
       }
     },

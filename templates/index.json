@@ -15,7 +15,7 @@
         "left_slide_1_wacnb8": {
           "type": "left_slide_1",
           "settings": {
-            "product": "maksuzija-dubioza-zwetschgenschnaps-alk-43-vol-0-7l",
+            "product": "maksuzija-dubioza-zwetschgenschnaps-alk-40-vol-0-7l",
             "label": "",
             "custom_title": "",
             "custom_url": ""
@@ -78,7 +78,7 @@
         "left_slide_2_JAWiqj": {
           "type": "left_slide_2",
           "settings": {
-            "product": "govedji-sudzuk-franca-400g",
+            "product": "govedji-sudzuk-vp-franca-rokt-notkorv-400g",
             "label": "",
             "custom_title": "Govedji Sudžuk – Franca",
             "custom_url": ""
@@ -114,7 +114,7 @@
         "left_slide_2_yWeDez": {
           "type": "left_slide_2",
           "settings": {
-            "product": "metalac-duvecara-green-line-32x19-cm",
+            "product": "metalac-duvecara-cvetna-radost-34-20-cm-emaillierte-back-ofenform-creme-kopie",
             "label": "",
             "custom_title": "Metalac Đuvečara",
             "custom_url": ""
@@ -141,7 +141,7 @@
         "right_slide_1_WCznte": {
           "type": "right_slide_1",
           "settings": {
-            "product": "stara-pesma-sljivovica-7-lux-0-7-l",
+            "product": "premium-pflaumenbrand-stara-pesma-lux-12j-0-7l-alk-40-vol-kopie",
             "label": "",
             "custom_title": "Stara Pesma Šljivovica 7 LUX",
             "custom_url": ""
@@ -150,7 +150,7 @@
         "right_slide_1_7j3T6c": {
           "type": "right_slide_1",
           "settings": {
-            "product": "duel-soft-lotus-1-6l",
+            "product": "duel-soft-lotus-1-9l",
             "label": "",
             "custom_title": "Duel Soft Lotus",
             "custom_url": ""
@@ -159,7 +159,7 @@
         "right_slide_1_AmzGEP": {
           "type": "right_slide_1",
           "settings": {
-            "product": "deda-dorde-dunjevaca-quittenbrand-0-7l",
+            "product": "deda-dorde-viljamovka-premium-rakija-od-kruske-0-7l-40-vol-kopie-kopie",
             "label": "",
             "custom_title": "DEDA ĐORĐE Dunjevača ",
             "custom_url": ""
@@ -217,9 +217,9 @@
       ],
       "settings": {
         "hero_notice_image": "shopify://shop_images/made-by-hero.png",
-        "hero_title": "Authentische Spezialitäten vom Balkan - Direkt an Ihre Haustür geliefert",
-        "hero_subtitle": "Von Wein und Rakija bis zu Käse und Ajvar – Ihr Onlineshop im Herzen Hamburgs",
-        "hero_primary_button_text": "Entdecken Sie alle Kategorien",
+        "hero_title": "Authentische Spezialitäten vom Balkan - Direkt an deine Haustür geliefert",
+        "hero_subtitle": "Von Wein und Rakija bis zu Käse und Ajvar – dein Onlineshop im Herzen Hamburgs",
+        "hero_primary_button_text": "Entdecke alle Kategorien",
         "hero_primary_button_link": "shopify://collections",
         "hero_secondary_button_text": "Neue Produkte ansehen",
         "hero_secondary_button_link": "shopify://collections/new-arrivals",
@@ -523,7 +523,7 @@
             "background": "#ff4500",
             "text_color": "#ffffff",
             "title": "Adria Store Geschenkkarte",
-            "content": "<p>Ihr Ticket zu einer kulinarischen Reise durch die Aromen des Balkans!</p>",
+            "content": "<p>Dein Ticket zu einer kulinarischen Reise durch die Aromen des Balkans!</p>",
             "content_position": "top_left",
             "button_background": "#ffffff",
             "button_text_color": "#ff4500",
@@ -541,7 +541,7 @@
             "background": "#87ceeb",
             "text_color": "#ffffff",
             "title": "Duel",
-            "content": "<p>Es gibt viele gute Gründe das richtige Waschmittel zu benutzen.  Erhalt der Textilien, der Waschmaschine und unserer Gesundheit sind nur einige davon! Mit unserem DUEL machen Sie alles richtig.</p>",
+            "content": "<p>Es gibt viele gute Gründe das richtige Waschmittel zu benutzen.  Erhalt der Textilien, der Waschmaschine und unserer Gesundheit sind nur einige davon! Mit unserem DUEL machst du alles richtig.</p>",
             "content_position": "top_left",
             "button_background": "#ffffff",
             "button_text_color": "#87ceeb",
@@ -571,7 +571,7 @@
         "background": "#3a2a2f",
         "text_color": "#ffffff",
         "title": "Neue Produkte",
-        "content": "Entdecken Sie unser neues Sortiment an einzigartigen und köstlichen Produkten, die von Top-Herstellern kreiert wurden.",
+        "content": "Entdecke unser neues Sortiment an einzigartigen und köstlichen Produkten von Top-Herstellern.",
         "button_background": "#ffffff",
         "button_text_color": "#3a2a2f",
         "button_text": "Neuheiten",
@@ -593,7 +593,7 @@
       "settings": {
         "text_width": "regular",
         "title": "Willkommen zu Adria Store",
-        "content": "<p>Wir sind ein Team leidenschaftlicher Kenner.<br/>Mit unseren sorgfältig ausgewählten Produkten senden wir Ihren Gaumen auf eine abenteuerliche Reise von Istrien nach Montenegro.<br/>Von der Küste bis zu Hochgebirgsmassiven gibt es an der Adria verschiedene Klimazonen, die eine große kulinarische Vielfalt bieten. Mediterrane, aber auch orientalische Einflüsse spiegeln sich in den Spezialitäten der jeweiligen Regionen wider.<br/><br/>In unserem Sortiment finden Sie mehrere preisgekrönte Weine und Spirituosen, Spezialitäten, Fleisch, Käse und vieles mehr.<br/>Wir arbeiten hauptsächlich mit kleinen Herstellern und Familienunternehmen zusammen und legen großen Wert auf eine ökologische und nachhaltige Produktion und den Verzicht auf Gentechnik. Lernen Sie uns und unsere Produkte kennen! Bestellen Sie einfach eines unserer gemischten Pakete! Wir freuen uns darauf, Sie diesem wunderbaren Teil Europas näher zu bringen.</p>",
+        "content": "<p>Wir sind ein Team leidenschaftlicher Kenner.<br/>Mit unseren sorgfältig ausgewählten Produkten nehmen wir dich mit auf eine kulinarische Reise von Istrien bis nach Montenegro.<br/>Von der Küste bis zu Hochgebirgsmassiven gibt es an der Adria verschiedene Klimazonen, die eine große kulinarische Vielfalt bieten. Mediterrane, aber auch orientalische Einflüsse spiegeln sich in den Spezialitäten der jeweiligen Regionen wider.<br/><br/>In unserem Sortiment findest du mehrere preisgekrönte Weine und Spirituosen, Spezialitäten, Fleisch, Käse und vieles mehr.<br/>Wir arbeiten hauptsächlich mit kleinen Herstellern und Familienunternehmen zusammen und legen großen Wert auf eine ökologische und nachhaltige Produktion und den Verzicht auf Gentechnik. Lern uns und unsere Produkte kennen – bestell zum Beispiel eines unserer gemischten Pakete! Wir freuen uns darauf, dir diesen wunderbaren Teil Europas näherzubringen.</p>",
         "button_text": "Unsere Kategorien",
         "button_link": "shopify://collections"
       }
@@ -627,7 +627,6 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/ausstechformen-mix-banner.jpg",
-            "image_mobile": "shopify://shop_images/ausstechformen-mix-banner-mobil.jpg",
             "show_overlay": true,
             "overlay_opacity": 0,
             "stretch_image": true,
@@ -639,7 +638,8 @@
             "button_background": "#ffffff",
             "button_text_color": "#cf9844",
             "button_text": "Jetzt Mix zusammenstellen",
-            "button_link": "shopify://collections/ausstechformen-mix"
+            "button_link": "shopify://collections/ausstechformen-mix",
+            "image_mobile": "shopify://shop_images/ausstechformen-mix-banner-mobil.jpg"
           }
         }
       },
@@ -651,10 +651,79 @@
         "section_size": "medium",
         "stack_mobile": false
       }
+    },
+    "geschenkpakete": {
+      "type": "geschenkpakete-promo",
+      "settings": {
+        "eyebrow": "Neu im Shop",
+        "title": "Fertig gepackt: unsere Balkan-Pakete",
+        "text": "<p>Vom Sarma-Paket für Božić bis zum Probierpaket für Neugierige: Wir haben die Lieblinge unserer Kunden für dich zusammengestellt. Zum Verschenken, für Gäste oder einfach für dich.</p>"
+      },
+      "blocks": {
+        "p1": {
+          "type": "paket",
+          "settings": {
+            "product": "sarma-paket-bozic-alles-fur-deine-sarma",
+            "badge": "Božić"
+          }
+        },
+        "p2": {
+          "type": "paket",
+          "settings": {
+            "product": "silvester-paket-docek",
+            "badge": "Silvester"
+          }
+        },
+        "p3": {
+          "type": "paket",
+          "settings": {
+            "product": "probierpaket-ukus-balkana",
+            "badge": "Zum Probieren"
+          }
+        },
+        "p4": {
+          "type": "paket",
+          "settings": {
+            "product": "besuch-paket-kafa-za-goste",
+            "badge": "Für Gäste"
+          }
+        },
+        "p5": {
+          "type": "paket",
+          "settings": {
+            "product": "susses-geschenk-paket-slatko",
+            "badge": "Zum Verschenken"
+          }
+        },
+        "p6": {
+          "type": "paket",
+          "settings": {
+            "product": "balkan-fruhstuck-dorucak-kao-kod-kuce",
+            "badge": "Frühstück"
+          }
+        },
+        "p7": {
+          "type": "paket",
+          "settings": {
+            "product": "slava-backpaket-modlice-und-lane-kekse",
+            "badge": "Slava"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ]
     }
   },
   "order": [
     "hero_slider_wUwKkH",
+    "geschenkpakete",
     "ausstechformen_mix_promo",
     "slideshow",
     "1652620699e1d55b5d",

@@ -124,7 +124,7 @@
             "type": "text",
             "settings": {
               "title": "Über uns",
-              "content": "<p>Wir sind ein Team leidenschaftlicher Kenner.<br/>Mit unseren sorgfältig ausgewählten Produkten senden wir Ihren Gaumen auf eine abenteuerliche Reise von Istrien nach Montenegro.<br/><br/>Lernen Sie uns und unsere Produkte kennen! Bestellen Sie einfach eines unserer gemischten Pakete! Wir freuen uns darauf, Sie diesem wunderbaren Teil Europas näher zu bringen.❤️</p>"
+              "content": "<p>Wir sind ein Team leidenschaftlicher Kenner.<br/>Mit unseren sorgfältig ausgewählten Produkten nehmen wir dich mit auf eine kulinarische Reise von Istrien bis nach Montenegro.<br/><br/>Lern uns und unsere Produkte kennen – bestell zum Beispiel eines unserer gemischten Pakete! Wir freuen uns darauf, dir diesen wunderbaren Teil Europas näherzubringen.❤️</p>"
             }
           },
           "footer-1": {
@@ -175,7 +175,7 @@
           "show_newsletter": true,
           "newsletter_button": "Abonnieren & Sparen",
           "newsletter_title": "Newsletter",
-          "newsletter_content": "<p>Sie möchten mehr Informationen über unsere Produkte und unseren Online-Shop erhalten und immer auf dem neusten Stand sein?</p>"
+          "newsletter_content": "<p>Du möchtest als Erste:r von neuen Produkten, Angeboten und Aktionen erfahren? Dann melde dich für unseren Newsletter an.</p>"
         }
       },
       "popups": {
@@ -183,13 +183,12 @@
         "blocks": {
           "0e10c35f-e95f-4d59-973b-1445b71960cb": {
             "type": "newsletter",
-            "disabled": true,
             "settings": {
               "show_only_on_index": false,
               "show_only_for_visitors": false,
               "show_only_once": true,
               "title": "Versand über die Feiertage",
-              "content": "<p><strong>Weihnachten</strong>: Alle Bestellungen, die bis <em><strong>22. Dezember</strong></em><strong>, </strong><em><strong>12:00 Uhr</strong></em>, eingehen und bezahlt sind, werden vor Weihnachten versendet.</p><p><strong>Silvester</strong>: Alle Bestellungen, die bis <em><strong>29. Dezember, 12:00 Uhr</strong></em>, eingehen und bezahlt sind, werden vor Silvester versendet.</p>",
+              "content": "<p><strong>Weihnachten</strong>: Alle Bestellungen, die bis <em><strong>Montag, 21. Dezember, 12:00 Uhr</strong></em> eingehen und bezahlt sind, verschicken wir innerhalb Deutschlands noch vor Weihnachten – auch Kühlware.</p><p><strong>Silvester</strong>: Alle Bestellungen, die bis <em><strong>Montag, 28. Dezember, 12:00 Uhr</strong></em> eingehen und bezahlt sind, verschicken wir noch vor Silvester.</p><p>Lieber persönlich? Du kannst deine Bestellung auch kostenlos in unserem Laden in Hamburg-Altona abholen.</p><p><strong>Neu:</strong> Fertig gepackte Pakete für Božić, Silvester und als Geschenk – <a href=\"/#pakete\">jetzt ansehen</a>.</p>",
               "show_newsletter": false,
               "apparition_delay": 2
             }
@@ -221,15 +220,15 @@
             "type": "item",
             "settings": {
               "icon": "bi-delivery",
-              "title": "Dann melden Sie sich hier an!",
-              "content": ""
+              "title": "Geliefert oder kostenlos abgeholt",
+              "content": "<p>Versand in ganz Deutschland und die EU – oder kostenlose Abholung in Hamburg-Altona</p>"
             }
           },
           "static-text-with-icons-1": {
             "type": "item",
             "settings": {
               "icon": "bi-heart",
-              "title": "Arbeiten mit Liebe zum Datai",
+              "title": "Mit Liebe zum Detail ausgewählt",
               "content": ""
             }
           },
@@ -237,8 +236,8 @@
             "type": "item",
             "settings": {
               "icon": "bi-shop-pin",
-              "title": "Besuchen Sie uns",
-              "content": "<p>Sie finden uns <a href=\"https://maps.app.goo.gl/wfqLtqiBwx1paDbn8\" target=\"_blank\" title=\"Google Map Location\">hier</a></p>"
+              "title": "Besuch uns im Laden",
+              "content": "<p>Du findest uns <a href=\"https://maps.app.goo.gl/wfqLtqiBwx1paDbn8\" target=\"_blank\" title=\"Google Map Location\">hier</a></p>"
             }
           },
           "static-text-with-icons-3": {

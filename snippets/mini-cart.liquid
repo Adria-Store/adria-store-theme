@@ -15,6 +15,7 @@
         <p class="alert alert--tight alert--center text--strong">{{ 'cart.general.free_shipping_remaining_html' | t: remaining_amount: remaining_amount }}</p>
       {%- endif -%}
     {%- endif -%}
+    <p class="text--xsmall text--subdued" style="text-align:center;margin-top:6px">{{ 'cart.general.pickup_note' | t }}</p>
   {%- endcapture -%}
 
   {%- if cart.item_count == 0 -%}
@@ -36,7 +37,7 @@
 
         {%- if cart.total_weight > 31500 -%}
            <div class='mini-cart__content mini-cart__inner' style='height: auto' >
-              <p class="alert alert--tight alert--center text--strong">Ihr Warenkorb hat das Höchstgewicht der Sendung überschritten, das Höchstgewicht der Sendung beträgt <span style="color: #EE0000; font-weight: bold">31.5 kg</span>, das aktuelle Gewicht Ihres Warenkorbs beträgt: {{cart.total_weight  | divided_by: 1000}} kg</p>
+              <p class="alert alert--tight alert--center text--strong">Dein Warenkorb hat das Höchstgewicht der Sendung überschritten, das Höchstgewicht der Sendung beträgt <span style="color: #EE0000; font-weight: bold">31.5 kg</span>, das aktuelle Gewicht deines Warenkorbs beträgt: {{cart.total_weight  | divided_by: 1000}} kg</p>
           </div>
         {%- endif -%}
 
