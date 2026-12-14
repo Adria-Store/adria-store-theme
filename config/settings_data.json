@@ -269,6 +269,20 @@
         "settings": {
           "version": "v3"
         }
+      },
+      "13481383159661109014": {
+        "type": "shopify://apps/widerrufsbutton-356a-bgb/blocks/widerruf-button/019f2751-0772-7e7f-8419-952d0761136b",
+        "disabled": false,
+        "settings": {
+          "enabled": true,
+          "label": "Vertrag widerrufen",
+          "link_path": "/apps/widerruf",
+          "position": "right",
+          "bg_color": "#b23b2e",
+          "text_color": "#ffffff",
+          "pro_offset_x": 75,
+          "pro_offset_y": 18
+        }
       }
     }
   },
