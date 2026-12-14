@@ -183,11 +183,13 @@
     <a href="#main" class="visually-hidden skip-to-content">{{ 'general.accessibility.skip_to_content' | t }}</a>
     <span class="loading-bar"></span>
 
+    {% render 'feiertage-leiste' %}
     {% section 'announcement-bar' %}
 
     {%- unless request.page_type == 'cart' -%}
       {%- comment -%}As required by Shopify rules, popup must be removed on cart page to remove distraction{%- endcomment -%}
       {% section 'popups' %}
+      {% section 'geschenk-slidein' %}
     {%- endunless -%}
 
     {% section 'header' %}

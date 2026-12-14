@@ -1,0 +1,119 @@
+<div class="ap-gs" id="ap-gs" hidden>
+  <div class="ap-gs__card" role="dialog" aria-modal="false" aria-labelledby="ap-gs-title">
+    <button type="button" class="ap-gs__close" data-gs-close aria-label="Schließen">
+      <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="ap-gs__eyebrow"><span aria-hidden="true">✦</span> Neu im Shop</p>
+    <h2 class="ap-gs__title" id="ap-gs-title">Fertig gepackt: <em>Balkan-Pakete</em></h2>
+    <div class="ap-gs__viewport">
+      <div class="ap-gs__track" data-gs-track tabindex="0" aria-label="Pakete, zum Blättern wischen" data-handles="{%- for block in section.blocks -%}{{ block.settings.product.handle | default: block.settings.handle }}~{{ block.settings.badge | escape }}{% unless forloop.last %}|{% endunless %}{%- endfor -%}"></div>
+      <button type="button" class="ap-gs__arrow ap-gs__arrow--prev" data-gs-prev aria-label="Vorherige Pakete"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="ap-gs__arrow ap-gs__arrow--next" data-gs-next aria-label="Nächste Pakete"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="ap-gs__dots" data-gs-dots aria-hidden="true"></div>
+    <a class="ap-gs__btn" href="{{ routes.root_url }}#pakete" data-gs-go><span data-gs-count>Alle Pakete</span> ansehen <span aria-hidden="true">→</span></a>
+  </div>
+  <button type="button" class="ap-gs__pill" data-gs-open hidden><span aria-hidden="true">🎁</span> Geschenkpakete</button>
+</div>
+<style>
+  .ap-gs{--d:#3a2a2f;--o:#ff6128;--g:#e9c27a;position:fixed;z-index:2147483000;right:24px;top:var(--gs-top,160px);width:400px;max-width:calc(100vw - 20px);font-family:var(--text-font-family);pointer-events:none}
+  .ap-gs[hidden]{display:none}
+  .ap-gs__card{pointer-events:auto;position:relative;overflow:hidden;background:var(--d);color:#fff;border-radius:14px;padding:20px 18px 18px;box-shadow:0 18px 50px rgba(30,15,20,.38);transform:translateX(120%);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.25,1.1),opacity .35s}
+  .ap-gs.is-in .ap-gs__card{transform:none;opacity:1}
+  .ap-gs.is-min .ap-gs__card{display:none}
+  .ap-gs__card:before{content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ff6128' stroke-width='2'%3E%3Cpath d='M24 4l20 20-20 20L4 24z'/%3E%3Cpath d='M24 14l10 10-10 10-10-10z'/%3E%3C/g%3E%3C/svg%3E");background-size:48px 48px}
+  .ap-gs__card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--o) 0 22px,var(--g) 22px 30px,var(--o) 30px 52px,transparent 52px 60px)}
+  .ap-gs__card>*{position:relative}
+  .ap-gs__close{position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(58,42,47,.7);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .ap-gs__eyebrow{margin:0 0 4px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);font-weight:600}
+  .ap-gs__eyebrow span{color:var(--o)}
+  .ap-gs__title{margin:0 0 14px;padding-right:34px;font-family:var(--heading-font-family);font-weight:var(--heading-font-weight);font-size:21px;line-height:1.2;color:#fff}
+  .ap-gs__title em{font-style:normal;color:var(--o);white-space:nowrap}
+  .ap-gs__viewport{position:relative;margin:0 -18px}
+  .ap-gs__track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:0 18px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none}
+  .ap-gs__track::-webkit-scrollbar{display:none}
+  .ap-gs__item{flex:0 0 44%;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:#fff!important;background:#fff1;border-radius:10px;overflow:hidden;transition:transform .2s}
+  .ap-gs__item:hover{transform:translateY(-2px)}
+  .ap-gs__media{position:relative;display:block;aspect-ratio:1/1;background:#f7f4f2;overflow:hidden}
+  .ap-gs__img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .ap-gs__item:hover .ap-gs__img{transform:scale(1.05)}
+  .ap-gs__badge{position:absolute;left:6px;top:6px;background:var(--o);color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:4px}
+  .ap-gs__name{font-size:13px;font-weight:600;line-height:1.25;padding:8px 9px 2px;min-height:2.5em}
+  .ap-gs__price{font-size:13px;color:var(--g);font-weight:700;padding:0 9px 9px}
+  .ap-gs__arrow{position:absolute;top:calc(50% - 40px);width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--d);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:2;transition:opacity .2s}
+  .ap-gs__arrow--prev{left:8px}.ap-gs__arrow--next{right:8px}
+  .ap-gs__arrow[disabled]{opacity:0;pointer-events:none}
+  .ap-gs__dots{display:flex;justify-content:center;gap:6px;margin:10px 0 14px}
+  .ap-gs__dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .2s,width .2s}
+  .ap-gs__dots i.is-on{background:var(--o);width:18px;border-radius:4px}
+  .ap-gs__btn{display:flex;justify-content:center;gap:6px;background:var(--o);color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:13px 16px;border-radius:8px;box-shadow:0 6px 18px rgba(255,97,40,.35);transition:transform .15s}
+  .ap-gs__btn:hover{transform:translateY(-1px)}
+  .ap-gs__pill{pointer-events:auto;position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;gap:8px;align-items:center;background:var(--d);color:#fff;border:0;border-bottom:3px solid var(--o);border-radius:999px;padding:11px 16px;font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(30,15,20,.3);cursor:pointer;animation:apgspulse 2.4s ease-in-out 3}
+  .ap-gs__pill[hidden]{display:none}
+  @keyframes apgspulse{50%{transform:scale(1.06)}}
+  @media (max-width:740px){
+    .ap-gs{left:10px;right:10px;top:auto!important;bottom:10px;width:auto;max-width:none}
+    .ap-gs__card{transform:translateY(120%);padding:16px 14px 14px}
+    .ap-gs__viewport{margin:0 -14px}
+    .ap-gs__track{padding:0 14px 4px;scroll-padding:0 14px}
+    .ap-gs__title{font-size:18px;margin-bottom:10px}
+    .ap-gs__media{aspect-ratio:4/3}
+    .ap-gs__name{font-size:12.5px;min-height:0}
+    .ap-gs__arrow{display:none}
+    .ap-gs__dots{margin:8px 0 10px}
+    .ap-gs__btn{padding:12px}
+  }
+  @media (prefers-reduced-motion:reduce){.ap-gs__card,.ap-gs__pill{transition:none;animation:none}}
+</style>
+<script>
+(function(){
+  var root=document.getElementById('ap-gs'); if(!root) return;
+  var KEY='adriaGs2026_closed', SEEN='adriaGs2026_seen';
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  var track=root.querySelector('[data-gs-track]'), dots=root.querySelector('[data-gs-dots]'), items=[];
+  function money(c){ return (c/100).toFixed(2).replace('.',',')+' €'; }
+  function esc(t){ var d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+  var list=(track.getAttribute('data-handles')||'').split('|').filter(Boolean).map(function(x){var a=x.split('~');return {h:a[0],b:a[1]||''};});
+  Promise.all(list.map(function(it){ return fetch('{{ routes.root_url }}products/'+it.h+'.js').then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(p){ return p&&p.available?{p:p,b:it.b}:null; }); })).then(function(res){
+    res.filter(Boolean).forEach(function(o){ var p=o.p, img=p.featured_image||''; if(img.indexOf('//')===0) img='https:'+img;
+      var a=document.createElement('a'); a.className='ap-gs__item'; a.href=p.url||('/products/'+p.handle);
+      a.innerHTML='<span class="ap-gs__media">'+(img?'<img class="ap-gs__img" src="'+img+(img.indexOf('?')>-1?'&':'?')+'width=400" alt="'+esc(p.title)+'" loading="lazy" width="400" height="400">':'')+'<span class="ap-gs__badge">'+esc(o.b)+'</span></span><span class="ap-gs__name">'+esc(p.title.split(' – ')[0].split(' - ')[0])+'</span><span class="ap-gs__price">'+money(p.price)+'</span>';
+      track.appendChild(a); items.push(a); });
+    if(items.length>=2) start();
+  });
+  function start(){
+    var pill=root.querySelector('[data-gs-open]'), card=root.querySelector('.ap-gs__card'), prev=root.querySelector('[data-gs-prev]'), next=root.querySelector('[data-gs-next]');
+    root.querySelector('[data-gs-count]').textContent='Alle '+items.length+' Pakete';
+    items.forEach(function(){ dots.appendChild(document.createElement('i')); });
+    var timer=null, paused=false, still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function step(){ return items[0].getBoundingClientRect().width+10; }
+    function cur(){ return Math.round(track.scrollLeft/step()); }
+    function maxIdx(){ return Math.max(0, Math.round((track.scrollWidth-track.clientWidth)/step())); }
+    function go(i){ track.scrollTo({left:i*step(),behavior:still?'auto':'smooth'}); }
+    function sync(){ var c=cur(), m=maxIdx(); [].forEach.call(dots.children,function(d,i){ d.classList.toggle('is-on', i>=c && i<c+2); }); prev.disabled=c<=0; next.disabled=c>=m; }
+    track.addEventListener('scroll',function(){ window.requestAnimationFrame(sync); },{passive:true});
+    prev.addEventListener('click',function(){ go(Math.max(0,cur()-1)); restart(); });
+    next.addEventListener('click',function(){ go(Math.min(maxIdx(),cur()+1)); restart(); });
+    function tickAuto(){ if(paused) return; var c=cur(); go(c>=maxIdx()?0:c+1); }
+    function restart(){ if(timer) clearInterval(timer); if(!still) timer=setInterval(tickAuto,3200); }
+    function stop(){ if(timer){clearInterval(timer);timer=null;} }
+    card.addEventListener('mouseenter',function(){paused=true;}); card.addEventListener('mouseleave',function(){paused=false;});
+    track.addEventListener('touchstart',function(){paused=true;},{passive:true}); track.addEventListener('touchend',function(){ setTimeout(function(){paused=false;},4000); },{passive:true});
+    function placeTop(){ var h=document.getElementById('shopify-section-header'), t=12; if(h){ var r=h.getBoundingClientRect(); t=Math.max(12, r.bottom+12); } root.style.setProperty('--gs-top', t+'px'); }
+    var raf=0; window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; placeTop(); }); },{passive:true}); window.addEventListener('resize',placeTop);
+    function open(anim){ placeTop(); root.hidden=false; root.classList.remove('is-min'); pill.hidden=true; sync(); restart(); if(anim){requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('is-in');});});} else root.classList.add('is-in'); }
+    function minimize(){ stop(); root.classList.add('is-min'); pill.hidden=false; }
+    root.querySelector('[data-gs-close]').addEventListener('click',function(){ stop(); root.classList.remove('is-in'); setTimeout(function(){root.hidden=true;},450); try{localStorage.setItem(KEY,'1');}catch(e){} });
+    pill.addEventListener('click',function(){ open(false); });
+    root.querySelector('[data-gs-go]').addEventListener('click',function(){ if(document.getElementById('pakete')) minimize(); });
+    var seen=false; try{seen=!!sessionStorage.getItem(SEEN);}catch(e){}
+    if(seen){ root.hidden=false; minimize(); return; }
+    function modalOpen(){ return !!document.querySelector('.modal[aria-hidden="false"]'); }
+    var t0=Date.now();
+    (function wait(){ var ready=(window.scrollY>250||Date.now()-t0>7000) && Date.now()-t0>2500 && !modalOpen(); if(!ready){ if(Date.now()-t0<120000) setTimeout(wait,400); return; } open(true); try{sessionStorage.setItem(SEEN,'1');}catch(e){} })();
+  }
+})();
+</script>
+{% schema %}
+{"name":"Geschenk-Einschieber","class":"shopify-section--gs","blocks":[{"type":"paket","name":"Paket","settings":[{"type":"product","id":"product","label":"Paket"},{"type":"text","id":"handle","label":"Handle (Fallback)"},{"type":"text","id":"badge","label":"Etikett"}]}],"max_blocks":10}
+{% endschema %}
