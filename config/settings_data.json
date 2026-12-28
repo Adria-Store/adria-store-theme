@@ -196,6 +196,7 @@
           },
           "neujahr_paeckchen": {
             "type": "promo",
+            "disabled": true,
             "settings": {
               "show_only_on_index": true,
               "show_only_once": true,
