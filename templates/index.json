@@ -671,7 +671,8 @@
           "type": "paket",
           "settings": {
             "product": "silvester-paket-docek",
-            "badge": "Silvester"
+            "badge": "Silvester",
+            "until": "2026-12-31T23:59:00+01:00"
           }
         },
         "p3": {
