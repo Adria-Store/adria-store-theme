@@ -3,7 +3,7 @@
     <div class="ap-pakete__intro">
       {%- if section.settings.eyebrow != blank -%}<p class="ap-pakete__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
       <h2 id="ap-pakete-title-{{ section.id }}" class="ap-pakete__title">{{ section.settings.title }}</h2>
-      {%- if section.settings.text != blank -%}<div class="ap-pakete__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="ap-pakete__text"{% if section.settings.text_until != blank %} data-until="{{ section.settings.text_until | escape }}"{% endif %}>{{ section.settings.text }}</div>{%- endif -%}{%- if section.settings.text_after != blank -%}<div class="ap-pakete__text" data-from="{{ section.settings.text_until | escape }}" hidden>{{ section.settings.text_after }}</div>{%- endif -%}
       <ul class="ap-pakete__usp">
         <li>Fertig zusammengestellt</li><li>Schön verpackt</li><li>Versand oder Abholung in Altona</li>
       </ul>
@@ -14,7 +14,7 @@
         {%- if p != blank -%}
         <a class="ap-card" role="listitem" href="{{ p.url }}"{% if block.settings.until != blank %} data-until="{{ block.settings.until | escape }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="ap-card__media">
-            {%- if block.settings.badge != blank -%}<span class="ap-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
+            {%- if block.settings.badge != blank -%}<span class="ap-card__badge"{% if block.settings.badge_until != blank %} data-until="{{ block.settings.badge_until | escape }}"{% endif %}>{{ block.settings.badge }}</span>{%- endif -%}
             {%- if p.featured_media -%}
               {{ p.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(max-width: 740px) 70vw, 280px', alt: p_alt, class: 'ap-card__img' }}
             {%- endif -%}
@@ -30,7 +30,7 @@
     </div>
   </div>
 </section>
-<script>document.querySelectorAll(".ap-pakete [data-until]").forEach(function(c){if(Date.now()>Date.parse(c.getAttribute("data-until")))c.remove();});</script>
+<script>document.querySelectorAll(".ap-pakete [data-until]").forEach(function(c){if(Date.now()>Date.parse(c.getAttribute("data-until")))c.remove();});document.querySelectorAll(".ap-pakete [data-from]").forEach(function(c){if(Date.now()>Date.parse(c.getAttribute("data-from")))c.hidden=false;});</script>
 
 <style>
   .ap-pakete{--ap-dark:#3a2a2f;--ap-orange:#ff6128;--ap-cream:#f7f4f2;position:relative;background:var(--ap-dark);color:#fff;overflow:hidden;margin:40px 0}
@@ -65,12 +65,15 @@
   "settings": [
     {"type":"text","id":"eyebrow","label":"Kleiner Hinweis","default":"Neu im Shop"},
     {"type":"text","id":"title","label":"Überschrift","default":"Fertig gepackt: unsere Balkan-Pakete"},
-    {"type":"richtext","id":"text","label":"Text"}
+    {"type":"richtext","id":"text","label":"Text"},
+    {"type":"text","id":"text_until","label":"Text anzeigen bis"},
+    {"type":"richtext","id":"text_after","label":"Text danach"}
   ],
   "blocks": [
     {"type":"paket","name":"Paket","settings":[
       {"type":"product","id":"product","label":"Produkt"},
       {"type":"text","id":"badge","label":"Etikett"},
+      {"type":"text","id":"badge_until","label":"Etikett anzeigen bis"},
       {"type":"text","id":"until","label":"Anzeigen bis","info":"Zum Beispiel 2026-12-31T23:59:00+01:00. Leer = immer"}
     ]}
   ],
