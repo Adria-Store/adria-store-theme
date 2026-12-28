@@ -12,7 +12,7 @@
       {%- for block in section.blocks -%}
         {%- assign p = block.settings.product -%}{%- assign p_alt = p.title | escape -%}
         {%- if p != blank -%}
-        <a class="ap-card" role="listitem" href="{{ p.url }}" {{ block.shopify_attributes }}>
+        <a class="ap-card" role="listitem" href="{{ p.url }}"{% if block.settings.until != blank %} data-until="{{ block.settings.until | escape }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="ap-card__media">
             {%- if block.settings.badge != blank -%}<span class="ap-card__badge">{{ block.settings.badge }}</span>{%- endif -%}
             {%- if p.featured_media -%}
@@ -30,6 +30,7 @@
     </div>
   </div>
 </section>
+<script>document.querySelectorAll(".ap-pakete [data-until]").forEach(function(c){if(Date.now()>Date.parse(c.getAttribute("data-until")))c.remove();});</script>
 
 <style>
   .ap-pakete{--ap-dark:#3a2a2f;--ap-orange:#ff6128;--ap-cream:#f7f4f2;position:relative;background:var(--ap-dark);color:#fff;overflow:hidden;margin:40px 0}
@@ -69,7 +70,8 @@
   "blocks": [
     {"type":"paket","name":"Paket","settings":[
       {"type":"product","id":"product","label":"Produkt"},
-      {"type":"text","id":"badge","label":"Etikett"}
+      {"type":"text","id":"badge","label":"Etikett"},
+      {"type":"text","id":"until","label":"Anzeigen bis","info":"Zum Beispiel 2026-12-31T23:59:00+01:00. Leer = immer"}
     ]}
   ],
   "presets": [{"name":"Geschenkpakete"}]
