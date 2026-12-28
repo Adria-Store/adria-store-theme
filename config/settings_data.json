@@ -196,7 +196,6 @@
           },
           "neujahr_paeckchen": {
             "type": "promo",
-            "disabled": true,
             "settings": {
               "show_only_on_index": true,
               "show_only_once": true,
@@ -206,7 +205,8 @@
               "button_text": "Zum Neujahrspäckchen",
               "button_link": "shopify://products/neujahrspaeckchen-veliki-poklon-paketic",
               "apparition_delay": 3
-            }
+            },
+            "disabled": true
           }
         },
         "block_order": [
@@ -278,7 +278,8 @@
             "settings": {
               "product": "silvester-paket-docek",
               "handle": "silvester-paket-docek",
-              "badge": "Silvester"
+              "badge": "Silvester",
+              "until": "2026-12-31T23:59:00+01:00"
             }
           },
           "b3": {
@@ -332,6 +333,81 @@
           "b7"
         ],
         "settings": {}
+      },
+      "bozic-slidein": {
+        "type": "bozic-slidein",
+        "blocks": {
+          "p1": {
+            "type": "produkt",
+            "settings": {
+              "handle": "hristos-se-rodi-platzchenform-modla",
+              "badge": "Förmchen",
+              "name": "Hristos se rodi"
+            }
+          },
+          "p2": {
+            "type": "produkt",
+            "settings": {
+              "handle": "sretan-bozic-platzchenform-modla",
+              "badge": "Förmchen",
+              "name": "Sretan Božić"
+            }
+          },
+          "p3": {
+            "type": "produkt",
+            "settings": {
+              "handle": "plazma-bambi-lane-keks-gemahlen-300g",
+              "badge": "Für Kolači",
+              "name": "Lane, gemahlen"
+            }
+          },
+          "p4": {
+            "type": "produkt",
+            "settings": {
+              "handle": "lane-plazma-posno-vegan-bambi-biscuit-300-g",
+              "badge": "Posno",
+              "name": "Lane Posno"
+            }
+          },
+          "p5": {
+            "type": "produkt",
+            "settings": {
+              "handle": "getrocknete-schweinerippchen-suha-svinjska-rebra-ca-800g",
+              "badge": "Für die Sarma",
+              "name": "Suha rebra"
+            }
+          },
+          "p6": {
+            "type": "produkt",
+            "settings": {
+              "handle": "premium-ajvar-moc-planine-580g",
+              "badge": "Für den Tisch",
+              "name": "Premium Ajvar"
+            }
+          }
+        },
+        "block_order": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6"
+        ],
+        "settings": {
+          "image": "shopify://shop_images/WeihnachtsglockeimPlaetzchenteig.png",
+          "image_alt": "Plätzchenteig mit dem Stempel Hristos se rodi",
+          "title": "Der zweite Božić kommt noch",
+          "day_title": "Srećan Božić!",
+          "text": "Förmchen, Lane und alles für die Sarma: Bestell am besten bis Sonntag, 3. Januar.",
+          "text_late": "Fehlt noch etwas fürs Fest? Komm in unseren Läden in Hamburg vorbei.",
+          "button_text": "Alle Förmchen ansehen",
+          "button_link": "/collections/kreative-ausstechformen-modlice",
+          "note": "Mindestbestellwert 30 €",
+          "day": "2027-01-07",
+          "order_until": "2027-01-03T23:59:00+01:00",
+          "until": "2027-01-07T23:59:00+01:00"
+        }
       }
     },
     "content_for_index": [],
