@@ -270,7 +270,8 @@
             "settings": {
               "product": "sarma-paket-bozic-alles-fur-deine-sarma",
               "handle": "sarma-paket-bozic-alles-fur-deine-sarma",
-              "badge": "Božić"
+              "badge": "Božić",
+              "badge_until": "2027-01-07T23:59:00+01:00"
             }
           },
           "b2": {
@@ -321,16 +322,70 @@
               "handle": "slava-backpaket-modlice-und-lane-kekse",
               "badge": "Slava"
             }
+          },
+          "n1": {
+            "type": "paket",
+            "settings": {
+              "product": "meza-paket-dodi-na-mezu",
+              "handle": "meza-paket-dodi-na-mezu",
+              "badge": "Zur Meza"
+            }
+          },
+          "n2": {
+            "type": "paket",
+            "settings": {
+              "product": "zimnica-paket-moc-planine",
+              "handle": "zimnica-paket-moc-planine",
+              "badge": "Hausgemacht"
+            }
+          },
+          "n3": {
+            "type": "paket",
+            "settings": {
+              "product": "grah-paket-kao-kod-mame",
+              "handle": "grah-paket-kao-kod-mame",
+              "badge": "Zum Kochen"
+            }
+          },
+          "n4": {
+            "type": "paket",
+            "settings": {
+              "product": "susses-familien-paket-slatko-xl",
+              "handle": "susses-familien-paket-slatko-xl",
+              "badge": "Für die Familie"
+            }
+          },
+          "n5": {
+            "type": "paket",
+            "settings": {
+              "product": "snack-paket-grickalice",
+              "handle": "snack-paket-grickalice",
+              "badge": "Zum Knabbern"
+            }
+          },
+          "n6": {
+            "type": "paket",
+            "settings": {
+              "product": "wasch-paket-veliki-ves",
+              "handle": "wasch-paket-veliki-ves",
+              "badge": "Haushalt"
+            }
           }
         },
         "block_order": [
           "b1",
           "b2",
-          "b3",
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
           "b4",
-          "b5",
+          "b3",
           "b6",
-          "b7"
+          "b7",
+          "b5",
+          "n6"
         ],
         "settings": {}
       },

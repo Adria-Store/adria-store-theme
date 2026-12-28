@@ -7,6 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+
 {
   "sections": {
     "hero_slider_wUwKkH": {
@@ -657,14 +658,17 @@
       "settings": {
         "eyebrow": "Neu im Shop",
         "title": "Fertig gepackt: unsere Balkan-Pakete",
-        "text": "<p>Vom Sarma-Paket für Božić bis zum Probierpaket für Neugierige: Wir haben die Lieblinge unserer Kunden für dich zusammengestellt. Zum Verschenken, für Gäste oder einfach für dich.</p>"
+        "text": "<p>Vom Sarma-Paket für Božić bis zum Probierpaket für Neugierige: Wir haben die Lieblinge unserer Kunden für dich zusammengestellt. Zum Verschenken, für Gäste oder einfach für dich.</p>",
+        "text_until": "2027-01-07T23:59:00+01:00",
+        "text_after": "<p>Vom Sarma-Paket bis zum Probierpaket für Neugierige: Wir haben die Lieblinge unserer Kunden für dich zusammengestellt. Zum Verschenken, für Gäste oder einfach für dich.</p>"
       },
       "blocks": {
         "p1": {
           "type": "paket",
           "settings": {
             "product": "sarma-paket-bozic-alles-fur-deine-sarma",
-            "badge": "Božić"
+            "badge": "Božić",
+            "badge_until": "2027-01-07T23:59:00+01:00"
           }
         },
         "p2": {
@@ -709,16 +713,64 @@
             "product": "slava-backpaket-modlice-und-lane-kekse",
             "badge": "Slava"
           }
+        },
+        "n1": {
+          "type": "paket",
+          "settings": {
+            "product": "meza-paket-dodi-na-mezu",
+            "badge": "Zur Meza"
+          }
+        },
+        "n2": {
+          "type": "paket",
+          "settings": {
+            "product": "zimnica-paket-moc-planine",
+            "badge": "Hausgemacht"
+          }
+        },
+        "n3": {
+          "type": "paket",
+          "settings": {
+            "product": "grah-paket-kao-kod-mame",
+            "badge": "Zum Kochen"
+          }
+        },
+        "n4": {
+          "type": "paket",
+          "settings": {
+            "product": "susses-familien-paket-slatko-xl",
+            "badge": "Für die Familie"
+          }
+        },
+        "n5": {
+          "type": "paket",
+          "settings": {
+            "product": "snack-paket-grickalice",
+            "badge": "Zum Knabbern"
+          }
+        },
+        "n6": {
+          "type": "paket",
+          "settings": {
+            "product": "wasch-paket-veliki-ves",
+            "badge": "Haushalt"
+          }
         }
       },
       "block_order": [
         "p1",
         "p2",
-        "p3",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
         "p4",
         "p5",
         "p6",
-        "p7"
+        "p7",
+        "p3",
+        "n6"
       ]
     }
   },
