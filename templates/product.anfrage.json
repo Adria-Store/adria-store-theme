@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-anfrage",
+      "settings": {
+        "eyebrow": "Für Božić am 7. Januar",
+        "price_text": "Vom Schwein, Preis auf Anfrage",
+        "button_text": "Jetzt anrufen und bestellen",
+        "phone": "040 23688391",
+        "order_by": "Sonntag, 3. Januar",
+        "pickup": "Montag, 4. Januar\n9 bis 12 Uhr",
+        "address": "Adria Store Hammerbrook\nHammerbrookstraße 84\n20097 Hamburg",
+        "hours": "Mo–Fr 10:00–18:30\nSa 10:00–16:00\nSonn- und feiertags zu",
+        "image_note": "Serviervorschlag, Bild mit KI erstellt",
+        "over_title": "Die Bestellung ist geschlossen",
+        "over_text": "<p>Für dieses Božić nehmen wir kein pečenje mehr an. Schon bestellt? Abholung ist am Montag, 4. Januar, von 9 bis 12 Uhr in der Hammerbrookstraße 84.</p>",
+        "over_button": "Zum Shop",
+        "over_link": "/"
+      }
+    },
+    "product-recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Das könnte dir auch schmecken",
+        "show_quick_buy": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product-recommendations"
+  ]
+}

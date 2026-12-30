@@ -1,0 +1,101 @@
+{%- comment -%} Produktseite ohne Preis und Warenkorb: Anfrage per Telefon. Läuft nach dem Produkt-Metafeld custom.anzeigen_bis von selbst ab. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign until = product.metafields.custom.anzeigen_bis.value -%}
+{%- assign tel = s.phone | replace: ' ', '' | replace: '/', '' | replace: '-', '' -%}
+{%- assign first = tel | slice: 0, 1 -%}
+{%- if first == '0' -%}{%- assign tel = tel | remove_first: '0' | prepend: '+49' -%}{%- endif -%}
+<section class="ap-an" data-section-id="{{ section.id }}"{% if until %} data-until="{{ until | date: '%s' }}"{% endif %}>
+  <div class="ap-an__card">
+    <div class="ap-an__media">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400,700,1000,1400', sizes: '(max-width: 999px) 100vw, 56vw', class: 'ap-an__img' }}
+      {%- endif -%}
+      {%- if s.image_note != blank -%}<span class="ap-an__imgnote">{{ s.image_note | escape }}</span>{%- endif -%}
+    </div>
+    <div class="ap-an__body">
+      <div data-an-live>
+        {%- if s.eyebrow != blank -%}<p class="ap-an__when">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="ap-an__title">{{ product.title }}</h1>
+        <p class="ap-an__price">{{ s.price_text | escape }}</p>
+        <a class="ap-an__call" href="tel:{{ tel }}">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>
+          <span><small>{{ s.button_text | escape }}</small><b>{{ s.phone | escape }}</b></span>
+        </a>
+        <dl class="ap-an__facts">
+          {%- if s.order_by != blank -%}<div><dt>Bestellen bis</dt><dd>{{ s.order_by | newline_to_br }}</dd></div>{%- endif -%}
+          {%- if s.pickup != blank -%}<div><dt>Abholen</dt><dd>{{ s.pickup | newline_to_br }}</dd></div>{%- endif -%}
+          <div><dt>Laden geöffnet</dt><dd>{{ s.hours | newline_to_br }}</dd></div>
+          <div><dt>Adresse</dt><dd>{{ s.address | newline_to_br }}</dd></div>
+        </dl>
+        <div class="ap-an__text">{{ product.description }}</div>
+      </div>
+      <div data-an-over hidden>
+        <h2 class="ap-an__title">{{ s.over_title | escape }}</h2>
+        <div class="ap-an__text">{{ s.over_text }}</div>
+        <a class="ap-an__more" href="{{ s.over_link | default: routes.root_url }}">{{ s.over_button | escape }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var r=document.querySelector('.ap-an'), u=r&&r.getAttribute('data-until');
+  if(u&&Date.now()/1000>+u){ r.querySelector('[data-an-live]').hidden=true; r.querySelector('[data-an-over]').hidden=false; }
+})();
+</script>
+<style>
+  .ap-bz,.ap-gs{display:none!important}
+  .ap-an{--w:#4f1822;--w2:#3b1019;--g:#e3bd76;--c:#f8efdf;max-width:1320px;margin:0 auto;padding:32px 40px 24px}
+  .ap-an [hidden]{display:none!important}
+  .ap-an__card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--w) linear-gradient(180deg,var(--w),var(--w2));color:var(--c)}
+  .ap-an__media{position:relative;min-height:560px;background:var(--w2)}
+  .ap-an__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 60%;display:block}
+  .ap-an__imgnote{position:absolute;left:12px;bottom:12px;background:rgba(40,10,16,.78);color:var(--c);font-size:12px;line-height:1;padding:7px 10px;border-radius:6px}
+  .ap-an__body{position:relative;padding:44px 48px 40px;display:flex;flex-direction:column;justify-content:center}
+  .ap-an__body:before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e3bd76' stroke-width='2'%3E%3Cpath d='M24 4l20 20-20 20L4 24z'/%3E%3Cpath d='M24 14l10 10-10 10-10-10z'/%3E%3C/g%3E%3C/svg%3E")}
+  .ap-an__body>div{position:relative}
+  .ap-an__when{margin:0 0 8px;color:var(--g);font-size:17px;font-weight:700}
+  .ap-an__title{margin:0;color:#fff;font-family:var(--heading-font-family);font-weight:var(--heading-font-weight);font-size:42px;line-height:1.1;text-wrap:balance}
+  .ap-an__price{margin:12px 0 22px;font-size:19px;font-weight:700;color:var(--c)}
+  .ap-an__call{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--g);color:var(--w2)!important;text-decoration:none;border-radius:10px;padding:14px 20px;transition:background-color .15s,transform .12s}
+  .ap-an__call:hover{background:#efd094}.ap-an__call:active{transform:scale(.98)}
+  .ap-an__call:focus-visible,.ap-an__more:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .ap-an__call span{display:flex;flex-direction:column;line-height:1.2}
+  .ap-an__call small{font-size:14px;font-weight:600}
+  .ap-an__call b{font-size:25px;font-weight:700;white-space:nowrap}
+  .ap-an__facts{margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;font-size:15px;line-height:1.5}
+  .ap-an__facts dt{color:var(--g);font-weight:700;margin:0 0 2px}
+  .ap-an__facts dd{margin:0}
+  .ap-an__text{margin:20px 0 0;font-size:16px;line-height:1.6;color:var(--c);text-wrap:pretty}
+  .ap-an__facts+.ap-an__text{padding-top:20px;border-top:1px solid rgba(227,189,118,.35)}
+  .ap-an__text p{margin:0 0 12px}
+  .ap-an__more{display:inline-block;margin-top:12px;background:var(--g);color:var(--w2)!important;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px}
+  @media (max-width:999px){
+    .ap-an{padding:0}
+    .ap-an__card{grid-template-columns:1fr;border-radius:0}
+    .ap-an__media{min-height:0;aspect-ratio:4/3}
+    .ap-an__body{padding:24px 20px 30px}
+    .ap-an__title{font-size:31px}
+    .ap-an__when{font-size:15px;margin-bottom:5px}
+    .ap-an__price{margin:8px 0 16px;font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){.ap-an__call{transition:none}}
+</style>
+{% schema %}
+{"name":"Produkt auf Anfrage","settings":[
+{"type":"text","id":"eyebrow","label":"Zeile über dem Titel"},
+{"type":"text","id":"price_text","label":"Statt Preis","default":"Preis auf Anfrage"},
+{"type":"text","id":"button_text","label":"Button-Text","default":"Jetzt anrufen"},
+{"type":"text","id":"phone","label":"Telefonnummer"},
+{"type":"textarea","id":"order_by","label":"Bestellen bis"},
+{"type":"textarea","id":"pickup","label":"Abholen"},
+{"type":"textarea","id":"address","label":"Laden und Adresse"},
+{"type":"textarea","id":"hours","label":"Öffnungszeiten"},
+{"type":"text","id":"image_note","label":"Hinweis im Bild"},
+{"type":"header","content":"Nach dem Ablaufdatum"},
+{"type":"paragraph","content":"Das Datum steht am Produkt im Metafeld custom.anzeigen_bis."},
+{"type":"text","id":"over_title","label":"Überschrift"},
+{"type":"richtext","id":"over_text","label":"Text"},
+{"type":"text","id":"over_button","label":"Button-Text"},
+{"type":"url","id":"over_link","label":"Button-Link"}]}
+{% endschema %}

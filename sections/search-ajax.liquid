@@ -16,7 +16,7 @@
 
             <div class="search-bar__item-info">
               <p class="search-bar__item-title">{{ item.title | highlight: clean_terms }}</p>
-              <span class="search-bar__item-price">{{ item.price | money }}</span>
+              <span class="search-bar__item-price">{% if item.template_suffix == 'anfrage' %}Preis auf Anfrage{% else %}{{ item.price | money }}{% endif %}</span>
             </div>
           </a>
         {%- endfor -%}

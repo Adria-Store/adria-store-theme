@@ -1,3 +1,13 @@
+{%- comment -%} Produkte auf Anfrage (Vorlage product.anfrage): kein Preis, Anruf statt Warenkorb, nach custom.anzeigen_bis ausgeblendet {%- endcomment -%}
+{%- assign is_anfrage = false -%}
+{%- assign anfrage_over = false -%}
+{%- if product.template_suffix == 'anfrage' -%}
+  {%- assign is_anfrage = true -%}
+  {%- assign anfrage_until = product.metafields.custom.anzeigen_bis.value | date: '%s' | plus: 0 -%}
+  {%- assign anfrage_now = 'now' | date: '%s' | plus: 0 -%}
+  {%- if anfrage_until > 0 and anfrage_now > anfrage_until -%}{%- assign anfrage_over = true -%}{%- endif -%}
+{%- endif -%}
+{%- unless anfrage_over -%}
 {%- comment -%}Color labels used to detect what is a color swatch{%- endcomment -%}
 {%- assign color_label = 'color,colour,couleur,cor,colore,farbe,색,色,カラー,färg,farve,szín,barva' | split: ',' -%}
 
@@ -81,6 +91,7 @@
     <div class="product-item__info-inner">
       {%- capture price_list -%}
         <div class="product-item__price-list price-list">
+          {%- if is_anfrage -%}<span class="price">Preis auf Anfrage</span>{%- else -%}
           {%- if product.price < product.compare_at_price -%}
             {%- if product.price_varies -%}
               {%- if settings.currency_code_enabled -%}
@@ -149,6 +160,7 @@
             </span>
           {%- endif -%}
 
+          {%- endif -%}
           {% comment %} Pfand {% endcomment %}
           {% for tag in product.tags %}
             {% if tag contains '_flasa:plastika-limenka' %}
@@ -277,7 +289,7 @@
         </a>
       {%- endif -%}
 
-      {%- if settings.show_inventory_quantity and product.variants.first.inventory_management != blank and product.template_suffix != 'pre-order' -%}
+      {%- if settings.show_inventory_quantity and product.variants.first.inventory_management != blank and product.template_suffix != 'pre-order' and is_anfrage == false -%}
         {%- if product.available -%}
           {%- assign should_calculate_inventory = true -%}
 
@@ -329,7 +341,9 @@
 
       {%- assign form_id = 'product_form_id_' | append: product.id | append: '_' | append: section.id -%}
 
-      {%- if product.template_suffix == 'contact' -%}
+      {%- if is_anfrage -%}
+        <div class="{{ product_form_classes }}"><a href="{{ product.url }}" class="product-item__action-button button button--small button--primary">Telefonisch bestellen</a></div>
+      {%- elsif product.template_suffix == 'contact' -%}
         <div class="{{ product_form_classes }}">
           <a href="mailto:{{ shop.email }}" class="product-item__action-button button button--small button--primary">
             {{- 'product.form.contact_us' | t -}}
@@ -374,3 +388,4 @@
     {%- endif -%}
   </div>
 </div>
+{%- endunless -%}

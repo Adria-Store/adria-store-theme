@@ -24,8 +24,10 @@ Validate your Pinterest rich pins
     <meta property="og:image:height" content="{{ product.featured_media.height }}">
   {%- endif -%}
 
+  {%- unless product.template_suffix == 'anfrage' -%}
   <meta property="product:price:amount" content="{{ product.selected_or_first_available_variant.price | money_without_currency | strip_html | escape }}">
   <meta property="product:price:currency" content="{{ cart.currency.iso_code }}">
+  {%- endunless -%}
 {%- elsif request.page_type == 'article' -%}
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ article.title | strip_html | escape }}">
