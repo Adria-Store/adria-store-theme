@@ -1,11 +1,15 @@
+{%- comment -%} Aktion vorne im Einschieber bis f_until. Kein all_products: die Startseite schöpft dessen Grenze von 20 Produkten schon aus. {%- endcomment -%}
+{%- assign f_img = images[section.settings.f_image] -%}
+{%- assign f_until = section.settings.f_until | date: '%s' -%}
 {%- comment -%} Božić-Einschieber: ersetzt das Neujahrspäckchen-Pop-up. Läuft nach „Anzeigen bis“ von selbst ab, danach übernimmt der Paket-Einschieber (geschenk-slidein). {%- endcomment -%}
-<div class="ap-bz" id="ap-bz" hidden data-day-title="{{ section.settings.day_title | escape }}" data-until="{{ section.settings.until | escape }}" data-day="{{ section.settings.day | escape }}" data-order-until="{{ section.settings.order_until | escape }}" data-handles="{%- for block in section.blocks -%}{{ block.settings.handle | escape }}~{{ block.settings.badge | escape }}~{{ block.settings.name | escape }}{% unless forloop.last %}|{% endunless %}{%- endfor -%}">
+<div class="ap-bz" id="ap-bz" hidden {% if f_img and f_until != blank %}data-f-until="{{ f_until }}" {% endif %}data-day-title="{{ section.settings.day_title | escape }}" data-until="{{ section.settings.until | escape }}" data-day="{{ section.settings.day | escape }}" data-order-until="{{ section.settings.order_until | escape }}" data-handles="{%- for block in section.blocks -%}{{ block.settings.handle | escape }}~{{ block.settings.badge | escape }}~{{ block.settings.name | escape }}{% unless forloop.last %}|{% endunless %}{%- endfor -%}">
   <div class="ap-bz__card" role="dialog" aria-modal="false" aria-labelledby="ap-bz-title">
     <button type="button" class="ap-bz__close" data-bz-close aria-label="Schließen">
       <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <div class="ap-bz__hero">
-      {%- if section.settings.image != blank -%}<img src="{{ section.settings.image | img_url: '800x' }}" alt="{{ section.settings.image.alt | default: section.settings.image_alt | escape }}" width="700" height="450">{%- endif -%}
+      {%- if f_img -%}<img data-f loading="lazy" class="ap-bz__fimg" src="{{ f_img | image_url: width: 800 }}" alt="{{ f_img.alt | escape }}" width="800" height="800">{%- endif -%}
+      {%- if section.settings.image != blank -%}<img data-n loading="lazy" src="{{ section.settings.image | img_url: '800x' }}" alt="{{ section.settings.image.alt | default: section.settings.image_alt | escape }}" width="700" height="450">{%- endif -%}
     </div>
     <div class="ap-bz__head">
       <div class="ap-bz__cal" aria-hidden="true">
@@ -14,20 +18,28 @@
       </div>
       <div class="ap-bz__intro">
         <p class="ap-bz__count" data-bz-count></p>
-        <h2 class="ap-bz__title" id="ap-bz-title">{{ section.settings.title | escape }}</h2>
+        <h2 class="ap-bz__title" id="ap-bz-title"><span data-n>{{ section.settings.title | escape }}</span><span data-f>{{ section.settings.f_title | escape }}</span></h2>
       </div>
     </div>
-    <p class="ap-bz__text" data-bz-early>{{ section.settings.text | escape }}</p>
-    <p class="ap-bz__text" data-bz-late hidden>{{ section.settings.text_late | escape }}</p>
+    <p class="ap-bz__text" data-n data-bz-early>{{ section.settings.text | escape }}</p>
+    <p class="ap-bz__text" data-n data-bz-late hidden>{{ section.settings.text_late | escape }}</p>
+    <dl class="ap-bz__facts" data-f><div><dt>Bestellen bis</dt><dd>{{ section.settings.f_order | newline_to_br }}</dd></div><div><dt>Abholen</dt><dd>{{ section.settings.f_pickup | newline_to_br }}</dd></div></dl>
+    <a class="ap-bz__btn ap-bz__btn--f" data-f href="{{ section.settings.f_link }}">{{ section.settings.f_button | escape }} <span aria-hidden="true">→</span></a>
+    <p class="ap-bz__also" data-f>{{ section.settings.f_also | escape }}</p>
     <div class="ap-bz__track" data-bz-track tabindex="0" role="group" aria-label="Produkte für Božić, zum Blättern wischen"></div>
-    <a class="ap-bz__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_text | escape }} <span aria-hidden="true">→</span></a>
-    <p class="ap-bz__note">{{ section.settings.note | escape }}</p>
+    <a class="ap-bz__btn" data-n href="{{ section.settings.button_link }}">{{ section.settings.button_text | escape }} <span aria-hidden="true">→</span></a>
+    <p class="ap-bz__note" data-n>{{ section.settings.note | escape }}</p>
   </div>
-  <button type="button" class="ap-bz__pill" data-bz-open hidden><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 6.7 6-2.8-2.8 6L24 12l-6.2 2.1 2.8 6-6-2.8L12 24l-2.6-6.7-6 2.8 2.8-6L0 12l6.2-2.1-2.8-6 6 2.8z" fill="#e3bd76"/></svg> <span>7. Januar: Božić</span></button>
+  <button type="button" class="ap-bz__pill" data-bz-open hidden><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 6.7 6-2.8-2.8 6L24 12l-6.2 2.1 2.8 6-6-2.8L12 24l-2.6-6.7-6 2.8 2.8-6L0 12l6.2-2.1-2.8-6 6 2.8z" fill="#e3bd76"/></svg> <span data-n>7. Januar: Božić</span><span data-f>{{ section.settings.f_pill | escape }}</span></button>
 </div>
 <style>
   .ap-bz{--w:#4f1822;--w2:#3b1019;--g:#e3bd76;--c:#f8efdf;--ease:cubic-bezier(.32,.72,0,1);position:fixed;z-index:2147483000;right:24px;top:var(--bz-top,160px);width:392px;max-width:calc(100vw - 20px);font-family:var(--text-font-family);pointer-events:none}
   .ap-bz[hidden],.ap-bz [hidden]{display:none!important}
+  .ap-bz.is-f [data-n],.ap-bz:not(.is-f) [data-f]{display:none!important}
+  .ap-bz__hero img.ap-bz__fimg{object-position:46% 58%}
+  .ap-bz__facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;font-size:14.5px;line-height:1.4}
+  .ap-bz__facts dt{color:var(--g);font-weight:700}.ap-bz__facts dd{margin:0}
+  .ap-bz__also{margin:14px 0 8px;font-size:13.5px;font-weight:700;color:var(--c)}
   .ap-bz__card{pointer-events:auto;position:relative;overflow:hidden auto;max-height:calc(100vh - var(--bz-top,160px) - 14px);background:var(--w) linear-gradient(180deg,var(--w),var(--w2));color:var(--c);border-radius:16px;padding:0 18px 14px;box-shadow:0 22px 60px rgba(40,8,16,.45);transform:translateX(115%);opacity:0;transition:transform .2s var(--ease),opacity .2s;scrollbar-width:none}
   .ap-bz__card::-webkit-scrollbar{display:none}
   .ap-bz.is-in .ap-bz__card{transform:none;opacity:1;transition:transform .55s var(--ease),opacity .3s}
@@ -87,6 +99,7 @@
   if(!end||now>end){ root.remove(); return; }
   window.apBozicAktiv=true;
   var KEY='adriaBozic2027_closed', SEEN='adriaBozic2027_seen';
+  var fu=+root.getAttribute('data-f-until'); if(fu&&now<fu*1000){ root.classList.add('is-f'); KEY+='_p'; SEEN+='_p'; }
   try{ if(localStorage.getItem(KEY)) return; }catch(e){}
   var $=function(s){return root.querySelector(s);}, card=$('.ap-bz__card'), track=$('[data-bz-track]'), pill=$('[data-bz-open]');
   function berlin(t){ var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(t); return Date.parse(p+'T00:00:00Z'); }
@@ -135,6 +148,16 @@
 {"type":"text","id":"note","label":"Kleiner Hinweis"},
 {"type":"text","id":"day","label":"Feiertag (JJJJ-MM-TT)"},
 {"type":"text","id":"order_until","label":"Bestellschluss (JJJJ-MM-TTThh:mm:ss+01:00)"},
-{"type":"text","id":"until","label":"Anzeigen bis (JJJJ-MM-TTThh:mm:ss+01:00)"}],
+{"type":"text","id":"until","label":"Anzeigen bis (JJJJ-MM-TTThh:mm:ss+01:00)"},
+{"type":"header","content":"Aktion vorne im Einschieber"},
+{"type":"text","id":"f_until","label":"Aktion bis (JJJJ-MM-TTThh:mm:ss+01:00)","default":"2027-01-03T23:59:00+01:00"},
+{"type":"text","id":"f_link","label":"Button-Link","default":"/products/pecenje-za-bozic"},
+{"type":"text","id":"f_image","label":"Bild (Dateiname unter Inhalte, Dateien)","default":"pecenje-za-bozic-adria-store.jpg"},
+{"type":"text","id":"f_title","label":"Überschrift","default":"Pečenje jetzt vorbestellen"},
+{"type":"textarea","id":"f_order","label":"Bestellen bis","default":"Sonntag, 3. Januar"},
+{"type":"textarea","id":"f_pickup","label":"Abholen","default":"Montag, 4. Januar\n9 bis 12 Uhr"},
+{"type":"text","id":"f_button","label":"Button-Text","default":"Zum Pečenje"},
+{"type":"text","id":"f_also","label":"Zeile über den Produkten","default":"Auch für deinen Božić-Tisch"},
+{"type":"text","id":"f_pill","label":"Text im kleinen Knopf","default":"Pečenje für Božić"}],
 "blocks":[{"type":"produkt","name":"Produkt","settings":[{"type":"text","id":"handle","label":"Handle"},{"type":"text","id":"badge","label":"Etikett"},{"type":"text","id":"name","label":"Kurzname"}]}],"max_blocks":8}
 {% endschema %}

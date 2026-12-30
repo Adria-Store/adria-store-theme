@@ -24,7 +24,7 @@
         <dl class="ap-an__facts">
           {%- if s.order_by != blank -%}<div><dt>Bestellen bis</dt><dd>{{ s.order_by | newline_to_br }}</dd></div>{%- endif -%}
           {%- if s.pickup != blank -%}<div><dt>Abholen</dt><dd>{{ s.pickup | newline_to_br }}</dd></div>{%- endif -%}
-          <div><dt>Laden geöffnet</dt><dd>{{ s.hours | newline_to_br }}</dd></div>
+          <div><dt>Laden und Telefon</dt><dd>{{ s.hours | newline_to_br }}</dd></div>
           <div><dt>Adresse</dt><dd>{{ s.address | newline_to_br }}</dd></div>
         </dl>
         <div class="ap-an__text">{{ product.description }}</div>
